@@ -10,6 +10,7 @@
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/anek-latin-latin-100-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="index">
@@ -18,18 +19,30 @@
   <div class="u-r"><a href="contact.html#enquire">csitm@iimb.ac.in</a><a href="assets/docs/TECH-IIMB-2027-Booklet.pdf" download>Event booklet (PDF)</a><a href="https://www.iimb.ac.in/" rel="noopener">iimb.ac.in</a></div></div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="TECH@IIMB 2027 home"><img src="assets/brand/iimb-logo-reversed.png" width="724" height="120" alt="Indian Institute of Management Bangalore"><span class="bar" aria-hidden="true"></span><span class="wordmark">TECH<span class="at">@</span>IIMB<span class="yr">2027</span></span></a>
-  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="discussions.html">Discussions</a><a href="exhibition.html">Exhibition</a><a href="startup.html">Startup</a><a href="pre-events.html">Pre-events</a><a href="partner.html">Partner with us</a><a class="btn btn-red" href="contact.html">Contact</a></nav>
+  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="discussions.html">Discussions</a><a href="exhibition.html">Exhibition</a><a href="startup.html">Startup</a><a href="pre-events.html">Pre-events</a><a href="partner.html">Partner with us</a><a href="contact.html">Contact</a><a class="btn btn-red" href="contact.html#enquire" data-reg data-type="Attending the symposium">Register interest</a></nav>
+  <a class="btn btn-red hdr-cta" href="contact.html#enquire" data-reg data-type="Attending the symposium">Register</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true"><button class="drawer-close" id="drawerClose">Close</button><a href="index.html" aria-current="page">Home<span>00</span></a><a href="about.html">About<span>01</span></a><a href="discussions.html">Discussions<span>02</span></a><a href="exhibition.html">Exhibition<span>03</span></a><a href="startup.html">Startup<span>04</span></a><a href="pre-events.html">Pre-events<span>05</span></a><a href="partner.html">Partner with us<span>06</span></a><a href="contact.html">Contact<span>07</span></a></div>
 <main id="main">
-<section class="hero" aria-labelledby="heroTitle">
-  <div class="hero-img"><img src="assets/photos/corridor-pergola-1600.jpg" srcset="assets/photos/corridor-pergola-800.jpg 800w, assets/photos/corridor-pergola-1600.jpg 1600w" sizes="100vw" alt="The pergola-covered stone corridors of the IIM Bangalore campus"></div>
-  <div class="wrap">
+<section class="hero hx" aria-labelledby="heroTitle">
+  <div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div><div class="hx-orb o1"></div><div class="hx-orb o2"></div><div class="hx-orb o3"></div><canvas id="hxNet"></canvas></div>
+  <div class="wrap hx-wrap">
+   <div class="hx-main">
+    <a class="hx-chip rv" href="pre-events.html"><span class="dot" aria-hidden="true"></span><span class="mono">New</span> Pre-events start December 2026 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     <div class="hero-meta rv"><span>August 2027</span><span>IIM Bangalore, Bengaluru</span><span>Three days</span></div>
     <h1 id="heroTitle" class="split-in"><span style="--i:0">TECH<span class="at">@</span>IIMB</span><span class="yr" style="--i:2">2027</span></h1>
-    <p class="tag rv" style="--i:2"><b>The Next Technology Revolution:</b> India at the Frontier</p>
-    <div class="row rv" style="--i:3"><a class="btn btn-red" href="discussions.html">Explore the discussions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="exhibition.html">Exhibition</a><a class="btn btn-ghost" href="startup.html">Startup</a><a class="btn btn-ghost" href="partner.html">Partner with us</a></div>
+    <p class="tag rv" style="--i:2"><b>The Next Technology Revolution:</b> <span class="grad">India at the Frontier</span></p>
+    <div class="row rv" style="--i:3"><a class="btn btn-red btn-glow" href="contact.html#enquire" data-reg data-type="Attending the symposium">Register interest <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="discussions.html">View the programme</a><a class="btn btn-ghost" href="exhibition.html#experiences">Activities &amp; challenges</a></div>
+   </div>
+   <aside class="hx-panel rv" style="--i:3" aria-labelledby="cdLabel">
+    <span class="mono hx-k" id="cdLabel">Countdown to August 2027</span>
+    <div class="cd" id="countdown" role="timer" aria-live="off"><div><b data-u="d">--</b><span>Days</span></div><div><b data-u="h">--</b><span>Hours</span></div><div><b data-u="m">--</b><span>Mins</span></div><div><b data-u="s">--</b><span>Secs</span></div></div>
+    <ul class="hx-facts"><li><span class="mono">Day 01</span>The Technology Frontier</li><li><span class="mono">Day 02</span>Technology Meets Sectors</li><li><span class="mono">Day 03</span>India @ the Frontier</li></ul>
+    <a class="hx-panel-link" href="partner.html">Exhibit or partner with us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+   </aside>
+  </div>
+  <div class="wrap">
     <div class="hero-sub rv" style="--i:4"><a href="assets/docs/TECH-IIMB-2027-Booklet.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg> Event booklet (PDF)</a><a href="assets/docs/TECH-IIMB-Concept-Note.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg> Concept note (PDF)</a><a href="pre-events.html">Pre-events from December 2026</a><a href="contact.html">Contact the organisers</a></div>
   </div>
 </section>
@@ -69,9 +82,32 @@
   </div>
 </div></section>
 
-<section class="band navy" aria-labelledby="h-tracks"><div class="wrap">
+<section class="band alt" aria-labelledby="h-spk"><div class="wrap">
+  <div class="head"><div class="rv"><span class="eyebrow">Speakers</span><h2 class="h-l" id="h-spk">Voices at the frontier.</h2></div><p class="lede rv" style="--i:1">Keynote speakers, industry leaders, founders, investors, researchers and policymakers. The full line-up is announced in June 2027.</p></div>
+  <div class="spk-grid" id="homeSpeakers"></div>
+  <div class="row rv" style="margin-top:28px"><a class="btn btn-ghost" href="contact.html#enquire" data-type="Speaking opportunity">Propose a speaker <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+</div></section>
+
+<section class="band tracks-band" aria-labelledby="h-tracks"><div class="wrap">
   <div class="head"><div class="rv"><span class="eyebrow">Thematic tracks</span><h2 class="h-l" id="h-tracks">Six technologies. Six sectors.</h2></div><p class="lede rv" style="--i:1">Explore the themes on the table and the sectors where their consequences will be felt first.</p></div>
-  <div class="pills rv"><a class="pill" href="discussions.html#tracks">Generative AI</a><a class="pill" href="discussions.html#tracks">Agentic AI</a><a class="pill" href="discussions.html#tracks">Tokenised assets</a><a class="pill" href="discussions.html#tracks">Digital Public Infrastructure</a><a class="pill" href="discussions.html#tracks">Quantum computing</a><a class="pill" href="discussions.html#tracks">Semiconductors</a><a class="pill" href="discussions.html#tracks">AI Tech</a><a class="pill" href="discussions.html#tracks">FinTech</a><a class="pill" href="discussions.html#tracks">HealthTech</a><a class="pill" href="discussions.html#tracks">EdTech</a><a class="pill" href="discussions.html#tracks">AgriTech</a><a class="pill" href="discussions.html#tracks">ClimateTech & Energy</a></div>
+  <h3 class="tk-h rv"><span class="mono">01 /</span> Technologies</h3>
+  <div class="tk-grid">
+    <a class="tk rv" style="--c:#7C5CFF;--i:0" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.6 7.4L26 14l-7.4 2.6L16 24l-2.6-7.4L6 14l7.4-2.6z"/><path d="M25 22l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><b>Generative AI</b><span class="mono">TECH · 01</span></a>
+    <a class="tk rv" style="--c:#3EE6FF;--i:1" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="12" rx="3"/><path d="M16 4v5M12 26h8M16 21v5M13 15h.01M19 15h.01"/></svg><b>Agentic AI</b><span class="mono">TECH · 02</span></a>
+    <a class="tk rv" style="--c:#FFC24B;--i:2" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 9v14M12.5 12.5h5a2 2 0 010 4h-3a2 2 0 000 4h5"/></svg><b>Tokenised assets</b><span class="mono">TECH · 03</span></a>
+    <a class="tk rv" style="--c:#3DDC97;--i:3" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3"/><circle cx="7" cy="23" r="3"/><circle cx="25" cy="23" r="3"/><path d="M14.5 10.6L8.5 20.4M17.5 10.6l6 9.8M10 23h12"/></svg><b>Digital Public Infrastructure</b><span class="mono">TECH · 04</span></a>
+    <a class="tk rv" style="--c:#FF6BD6;--i:4" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.5"/><ellipse cx="16" cy="16" rx="12" ry="5"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(120 16 16)"/></svg><b>Quantum computing</b><span class="mono">TECH · 05</span></a>
+    <a class="tk rv" style="--c:#5B8CFF;--i:5" href="discussions.html#tracks"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2"/><rect x="13" y="13" width="6" height="6"/><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4"/></svg><b>Semiconductors</b><span class="mono">TECH · 06</span></a>
+  </div>
+  <h3 class="tk-h rv"><span class="mono">02 /</span> Sectors on Day 2</h3>
+  <div class="tk-grid">
+    <a class="tk rv" style="--c:#3EE6FF;--i:0" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24l6-8 5 5 9-12"/><path d="M21 9h5v5"/></svg><b>AI Tech</b><span class="mono">SECTOR · 01</span></a>
+    <a class="tk rv" style="--c:#FFC24B;--i:1" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="15" rx="3"/><path d="M5 14h22M9 19h5"/></svg><b>FinTech</b><span class="mono">SECTOR · 02</span></a>
+    <a class="tk rv" style="--c:#FF5C7A;--i:2" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h6l3-6 5 12 3-6h7"/></svg><b>HealthTech</b><span class="mono">SECTOR · 03</span></a>
+    <a class="tk rv" style="--c:#7C5CFF;--i:3" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c4 3 10 3 14 0v-6M29 12v7"/></svg><b>EdTech</b><span class="mono">SECTOR · 04</span></a>
+    <a class="tk rv" style="--c:#3DDC97;--i:4" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14"/><path d="M16 16c0-6 4-9 10-9 0 6-4 9-10 9zM16 20c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg><b>AgriTech</b><span class="mono">SECTOR · 05</span></a>
+    <a class="tk rv" style="--c:#B6F24B;--i:5" href="discussions.html#day-2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg><b>ClimateTech &amp; Energy</b><span class="mono">SECTOR · 06</span></a>
+  </div>
 </div></section>
 
 <section class="band" aria-labelledby="h-exh"><div class="wrap">
@@ -116,6 +152,16 @@
       <p class="body-l" style="margin-top:14px">Indian Institute of Management Bangalore<br>Bannerghatta Road, Bengaluru, Karnataka 560076</p>
       <p class="muted" style="margin-top:10px">August 2027 · three days</p>
       <div class="quick"><a href="https://www.google.com/maps/search/?api=1&amp;query=Indian+Institute+of+Management+Bangalore" rel="noopener">Directions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="assets/docs/TECH-IIMB-2027-Booklet.pdf" download>Booklet <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg></a><a href="assets/docs/TECH-IIMB-Concept-Note.pdf" download>Concept note <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg></a><a href="contact.html">Contact <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div></div>
+</div></section>
+<section class="band tight partners-band" aria-labelledby="h-par"><div class="wrap">
+  <div class="par-head rv"><span class="eyebrow">Partners</span><h2 class="h-s" id="h-par">Partner slots for TECH@IIMB 2027 are open.</h2><a class="link" href="partner.html">See partnership categories <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  <div class="par-grid">
+    <a class="par rv" style="--i:0" href="partner.html"><span class="mono">Sponsor</span><b>Your logo here</b></a>
+    <a class="par rv" style="--i:1" href="partner.html"><span class="mono">Technology partner</span><b>Your logo here</b></a>
+    <a class="par rv" style="--i:2" href="partner.html"><span class="mono">Knowledge partner</span><b>Your logo here</b></a>
+    <a class="par rv" style="--i:3" href="partner.html"><span class="mono">Institutional partner</span><b>Your logo here</b></a>
+    <a class="par rv" style="--i:4" href="partner.html"><span class="mono">Media partner</span><b>Your logo here</b></a>
+  </div>
 </div></section>
 <section class="band tight"><div class="wrap"><div class="cta rv"><h2>Understand it. Question it. Shape it.</h2><div class="side2"><p>Attend, speak, exhibit, partner or compete — the organising team at CSITM would like to hear from you.</p><div class="row"><a class="btn btn-red" href="contact.html">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="partner.html">Partner with us</a></div></div></div></div></section>
 </main>

@@ -269,5 +269,60 @@
     }).catch(() => {});
   }
 
+  /* ---------- registration links: [data-reg] go to settings.registrationUrl once it is set ---------- */
+  const regUrl = safeUrl(S.registrationUrl);
+  if (regUrl) $$("a[data-reg]").forEach((a) => { a.href = regUrl; a.removeAttribute("data-type"); a.target = "_blank"; a.rel = "noopener"; a.textContent = a.classList.contains("hdr-cta") ? "Register" : "Register now"; });
+
+  /* ---------- home: countdown to settings.startDate, or to the start of settings.month ---------- */
+  if ($("#countdown")) {
+    const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+    let target = null, exact = false;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(S.startDate || "")) { target = new Date(S.startDate + "T09:00:00+05:30"); exact = true; }
+    else { const m = /([a-z]+)\s+(\d{4})/i.exec(S.month || ""); const mi = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1; if (mi >= 0) target = new Date(Date.UTC(+m[2], mi, 1) - 5.5 * 3600e3); }
+    const box = $("#countdown"), lab = $("#cdLabel"), u = (k) => $(`[data-u="${k}"]`, box);
+    if (!target || isNaN(target)) box.closest(".hx-panel").querySelector(".cd").remove();
+    else {
+      if (exact) lab.textContent = "Countdown to " + target.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+      const tick = () => {
+        let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        if (!s) { lab.textContent = "TECH@IIMB 2027 is here"; }
+        const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600;
+        u("d").textContent = d; u("h").textContent = pad(h); u("m").textContent = pad(Math.floor(s / 60)); u("s").textContent = pad(s % 60);
+        box.setAttribute("aria-label", `${d} days and ${h} hours to go`);
+      };
+      tick(); setInterval(tick, 1000);
+    }
+  }
+
+  /* ---------- home: speakers (published ones, otherwise "to be announced" cards per category) ---------- */
+  if ($("#homeSpeakers")) {
+    const live = (C.speakers || []).filter((s) => s.published && s.name).slice(0, 6);
+    const SIL = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M12 58c2-12 10-18 20-18s18 6 20 18"/></svg>';
+    const cats = ["Keynote", "Industry leader", "Founder", "Investor", "Researcher", "Policymaker"];
+    $("#homeSpeakers").innerHTML = live.length
+      ? live.map((s, i) => { const img = safeImg(s.photo); return `<div class="spk rv" style="--i:${i}"><div class="ph">${img ? `<img src="${esc(img)}" alt="${esc(s.name)}" loading="lazy">` : SIL}</div><div class="in"><span class="mono">${esc(s.session || "Speaker")}</span><b>${esc(s.name)}</b><small>${esc([s.designation, s.organisation].filter(Boolean).join(", "))}</small></div></div>`; }).join("")
+      : cats.map((c, i) => `<div class="spk tba rv" style="--i:${i}"><div class="ph">${SIL}</div><div class="in"><span class="mono">${c}</span><b>To be announced</b><small>June 2027</small></div></div>`).join("");
+  }
+
+  /* ---------- home: hero network animation ---------- */
+  const net = $("#hxNet");
+  if (net && net.getContext) {
+    const ctx = net.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W = 0, H = 0, pts = [], raf = 0, vis = true;
+    const size = () => { const r = net.getBoundingClientRect(); W = r.width; H = r.height; net.width = W * dpr; net.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (W * H) / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.4 + 0.6, c: Math.random() < 0.18 })); };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H); const L = Math.min(150, W / 7);
+      for (let i = 0; i < pts.length; i++) { const p = pts[i];
+        if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+        for (let j = i + 1; j < pts.length; j++) { const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < L) { ctx.strokeStyle = `rgba(62,230,255,${0.16 * (1 - d / L)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
+        ctx.fillStyle = p.c ? "rgba(240,87,76,.9)" : "rgba(180,230,255,.75)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      if (!reduce && vis) raf = requestAnimationFrame(draw);
+    };
+    size(); draw();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { cancelAnimationFrame(raf); size(); draw(); }, 150); });
+    if (!reduce && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) draw(); }).observe(net);
+  }
+
   observeAll();
 })();

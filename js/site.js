@@ -221,17 +221,21 @@
   if ($("#reach")) $("#reach").innerHTML = C.reach.map((r) => `<span class="pill">${esc(r)}</span>`).join("");
 
   /* ---------- news + timeline ---------- */
-  if ($("#news")) {
-    const lim = +($("#news").dataset.limit || 99), n = (C.announcements || []).filter((a) => a.published).sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, lim);
+  const newsBox = $("div.news");
+  if (newsBox) {
+    const lim = +(newsBox.dataset.limit || 99), n =(C.announcements || []).filter((a) => a.published).sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, lim);
     const extra = [{ k: "Pre-events", title: "December 2026: panel discussion on robotics", body: "The first pre-event, alongside the first poster release, opens the road to August 2027.", href: "pre-events.html" }];
-    $("#news").innerHTML = n.map((a, i) => { const d = a.date ? new Date(a.date + "T00:00:00") : null;
+    newsBox.innerHTML = n.map((a, i) => { const d = a.date ? new Date(a.date + "T00:00:00") : null;
       return `<article class="card rv" style="--i:${i}"><time datetime="${esc(a.date)}">${d && !isNaN(d) ? d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""}</time><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></article>`; }).join("")
       + (n.length < 3 ? extra.map((x) => `<a class="card rv" style="--i:2" href="${x.href}"><span class="k">${x.k}</span><h3>${x.title}</h3><p>${x.body}</p><span class="more link">Pre-events ${AR}</span></a>`).join("") : "");
   }
   if ($("#timeline")) {
     const P = C.pathway, now = new Date(), ym = now.getFullYear() + "-" + pad(now.getMonth() + 1); let cur = -1; P.forEach((p, i) => { if (p.ym <= ym) cur = i; });
     $("#timeline").innerHTML = `<span class="prog" id="tlProg" aria-hidden="true"></span>` + P.map((p, i) => `<li class="${i < cur ? "past" : ""}${i === cur ? " now" : ""}${i === P.length - 1 ? " final" : ""}"><span class="when">${esc(p.when)}</span><span class="dot" aria-hidden="true"></span>
-      <div class="body card rv" style="--i:0"><span class="status">${i < cur ? "Completed" : i === cur ? "Now" : i === P.length - 1 ? "The symposium" : p.pre ? "Pre-event " + pad(p.pre) : "Upcoming"}</span><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></div></li>`).join("");
+      <div class="body card rv" style="--i:0"><span class="pe-tags"><span class="status st ${i < cur ? "st-inv" : i === cur ? "st-open" : "st-soon"}">${i < cur ? "Completed" : i === cur ? "Happening now" : "Upcoming"}</span>${p.pre ? `<span class="mono">Pre-event ${pad(p.pre)}</span>` : i === P.length - 1 ? `<span class="mono">The symposium</span>` : ""}</span><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></div></li>`).join("");
+    const nn = $("#nowNext");
+    if (nn) { const tile = (k, p, cls) => p ? `<a class="nn ${cls}" href="#pathway"><span class="mono">${k}</span><b>${esc(p.h)}</b><span>${esc(p.when)}</span></a>` : "";
+      const html = tile("Happening now", P[cur], "now") + tile("Up next", P[cur + 1], "next"); if (html) { nn.innerHTML = html; nn.hidden = false; } }
     const prog = $("#tlProg"), lis = $$("#timeline li");
     const grow = () => { if (cur < 0) return; const tgt = lis[cur].offsetTop + 30; prog.style.height = tgt + "px"; };
     io ? new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.2 }).observe($("#timeline")) : grow();

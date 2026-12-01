@@ -14,7 +14,7 @@
   --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
 }
 /* dark zones: same tokens, inverted */
-.utility,.site-header,.drawer,footer,.cta,.band.navy,.card.navy,.stats,.icard,.phero:not(.tech),.hx-panel{
+.utility,.site-header,.drawer,footer,.cta,.band.navy,.card.navy,.stats,.icard,.phero:not(.tech),.hx-panel,.dlg-head{
   --bg:#3B3030;--bg-2:#332929;--surface:#664343;
   --navy-2:rgba(255,240,209,.1);
   --line:rgba(255,240,209,.14);--line-2:rgba(255,240,209,.3);
@@ -104,10 +104,10 @@ dialog::backdrop{background:rgba(59,48,48,.7)}
 .agenda .daycard .cnt{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .agenda .sched-main{border-radius:14px;background:var(--surface)}
 .agenda .sched-side{border-radius:14px;background:var(--surface)}
-.agenda .sched-top{position:sticky;top:76px;z-index:3;background:rgba(255,248,234,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px 14px 0 0}
+.agenda .sched-top{position:sticky;top:137px;z-index:3;background:rgba(255,248,234,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px 14px 0 0}
 .agenda .sched-top h3{display:flex;align-items:baseline;gap:10px}
 .agenda .sched-top h3 .mono{color:var(--ink-3)}
-.agenda .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{--tc:var(--ink-2);display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--ink-2);transition:background-color .2s,border-color .2s,color .2s}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc)}
 .chip.all::before,.chip.mine::before{display:none}
@@ -156,7 +156,60 @@ dialog::backdrop{background:rgba(59,48,48,.7)}
 .ag-foot{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:.92rem}
 .ag-foot a{color:var(--ink-2)}
 
-@media (max-width:1180px){.agenda .sched-top{top:64px}}
+/* ---------- exhibition ---------- */
+.ph-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border:1px solid var(--line);border-radius:14px;background:rgba(255,248,234,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);width:fit-content;max-width:100%}
+.ph-stats div{padding:14px 22px;border-right:1px solid var(--line)}
+.ph-stats div:last-child{border-right:0}
+.ph-stats b{display:block;font-size:2rem;font-weight:650;font-stretch:78%;line-height:1;color:var(--cocoa)}
+.ph-stats span{display:block;margin-top:4px;font-size:.85rem;color:var(--ink-2)}
+
+.zones .zone{border-radius:14px;background:var(--surface)}
+.zone .zi{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.zone .zi svg{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--cocoa);color:var(--cream)}
+.zone .zi .mono{color:var(--ink-3)}
+.zone:hover{border-color:var(--mauve)}
+
+/* category shades: 0 cyber · 1 design · 2 coding & business · 3 AI */
+[data-k="0"]{--kc:#3B3030}
+[data-k="1"]{--kc:#795757}
+[data-k="2"]{--kc:#664343}
+[data-k="3"]{--kc:#A9805F}
+#catFilter .chip[data-k]{--tc:var(--kc)}
+
+.board-bar{position:sticky;top:137px;z-index:5;margin:0 calc(var(--gutter) * -1);padding:14px var(--gutter);background:rgba(255,240,209,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.board .search input{background:var(--surface)}
+.board .agrid{gap:16px}
+.chc{--kc:var(--mauve);position:relative;display:flex;flex-direction:column;text-align:left;min-height:280px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);overflow:hidden;transition:transform .4s var(--ease),box-shadow .3s,border-color .3s}
+.chc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--kc)}
+.chc:hover{transform:translateY(-5px);border-color:var(--kc);box-shadow:0 22px 44px -26px rgba(59,48,48,.75)}
+.chc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chc-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--kc);color:var(--cream);transition:transform .4s var(--ease)}
+.chc:hover .chc-ic{transform:rotate(-6deg) scale(1.06)}
+.chc-ic svg{width:24px;height:24px}
+.st{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:650;white-space:nowrap;border:1px solid transparent}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-open{background:var(--plum);color:var(--cream)}
+.st-walk{background:rgba(121,87,87,.14);color:var(--plum)}
+.st-inv{border-color:var(--line-2);color:var(--ink-2)}
+.st-soon{border:1px dashed var(--line-2);color:var(--ink-3)}
+.chc-tag{margin-top:18px;color:var(--kc);font-size:.7rem}
+.chc h3{margin-top:6px;font-size:1.45rem;font-stretch:82%;line-height:1.1}
+.chc p{margin-top:8px;color:var(--ink-2);font-size:.98rem;line-height:1.5}
+.chc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.chc-meta span{padding:4px 10px;border-radius:8px;background:var(--bg-2);font-size:.82rem;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chc-go{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:650;font-size:.95rem;color:var(--ink)}
+.chc-go span{transition:transform .3s var(--ease)}
+.chc:hover .chc-go span{transform:translateX(5px)}
+
+
+@media (max-width:1280px){.board-bar{position:static;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:600px){
+  .ph-stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .ph-stats div:nth-child(2){border-right:0}
+  .ph-stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .board-bar{position:static;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .chc{min-height:0}
+}
 @media (max-width:600px){
   .ag-tl{padding:6px 14px 4px}
   .ag-tl::before{left:calc(14px + 7px)}

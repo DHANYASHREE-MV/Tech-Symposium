@@ -169,13 +169,22 @@
   /* ---------- activities ---------- */
   if ($("#agrid")) {
     let cat = "All", dd = -1, q = "";
-    $("#catFilter").innerHTML = ["All", ...C.activityCategories].map((c) => `<button type="button" class="pill sm" aria-pressed="${c === cat}" data-c="${esc(c)}">${c === "All" ? "All activities" : esc(c)}</button>`).join("");
-    $("#dayFilter").innerHTML = [-1, 0, 1, 2].map((x) => `<button type="button" class="pill sm" aria-pressed="${x === dd}" data-d="${x}">${x < 0 ? "Every day" : day(x)}</button>`).join("");
+    const SV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const CAT_IC = [SV('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 014 0V11"/>'),
+      SV('<path d="M4 20l4-1L19 8a2.1 2.1 0 00-3-3L5 16z"/><path d="M14 7l3 3"/>'),
+      SV('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>'),
+      SV('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>')];
+    const catIx = (c) => Math.max(0, C.activityCategories.indexOf(c));
+    const status = (a) => safeUrl(a.registrationUrl) ? ["open", "Registration open"] : /^closed/i.test(a.format) ? ["inv", "Invite only"] : /^open/i.test(a.format) ? ["walk", "Open to all"] : /showcase/i.test(a.format) ? ["walk", "Drop in"] : ["soon", "Registration soon"];
+    const team = (a) => { const f = (a.format || "").split("·")[0].trim(); return /individual|team|pairs/i.test(f) ? f : ""; };
+    $("#catFilter").innerHTML = ["All", ...C.activityCategories].map((c, i) => `<button type="button" class="chip${c === "All" ? " all" : ""}" aria-pressed="${c === cat}" data-c="${esc(c)}" ${i ? `data-k="${i - 1}"` : ""}>${c === "All" ? "All activities" : esc(c)}</button>`).join("");
+    $("#dayFilter").innerHTML = [-1, 0, 1, 2].map((x) => `<button type="button" class="chip${x < 0 ? " all" : ""}" aria-pressed="${x === dd}" data-d="${x}">${x < 0 ? "Every day" : day(x)}</button>`).join("");
     const render = () => {
       $$("#catFilter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === cat)); $$("#dayFilter button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.d === dd));
       const L = C.activities.filter((a) => (cat === "All" || a.category === cat) && (dd < 0 || a.day === dd) && (!q || q.split(/\s+/).every((w) => (a.name + " " + a.tag + " " + a.desc + " " + a.how).toLowerCase().includes(w))));
       $("#count").textContent = `${L.length} of ${C.activities.length} activities`;
-      $("#agrid").innerHTML = L.length ? L.map((a, k) => `<button type="button" class="card act swap" style="animation-delay:${k * 35}ms" data-id="${esc(a.id)}" aria-haspopup="dialog"><span class="meta"><span>${esc(a.tag)}</span><span>${pad(C.activities.indexOf(a) + 1)}</span></span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="when"><span>${day(a.day)} · ${esc(a.time)}</span><span aria-hidden="true">→</span></span></button>`).join("")
+      $("#agrid").innerHTML = L.length ? L.map((a, k) => { const ci = catIx(a.category), [sk, sl] = status(a), tm = team(a);
+        return `<button type="button" class="act chc swap" style="animation-delay:${k * 35}ms" data-id="${esc(a.id)}" data-k="${ci}" aria-haspopup="dialog"><span class="chc-top"><span class="chc-ic">${CAT_IC[ci % 4]}</span><span class="st st-${sk}"${sk === "soon" ? ` title="${esc(S.registrationNote)}"` : ""}>${sl}</span></span><span class="mono chc-tag">${esc(a.tag)} · ${pad(C.activities.indexOf(a) + 1)}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><span class="chc-meta"><span>${day(a.day)}</span><span>${esc(a.time)}</span>${tm ? `<span>${esc(tm)}</span>` : ""}</span><span class="chc-go">Details <span aria-hidden="true">→</span></span></button>`; }).join("")
         : `<div class="empty"><b>No activities match.</b><br>Try another category or day, or <button type="button" class="link" id="clr">clear the filters</button>.</div>`;
       const c = $("#clr"); if (c) c.onclick = () => { cat = "All"; dd = -1; q = ""; $("#q").value = ""; render(); };
     };

@@ -10,6 +10,7 @@
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/anek-latin-latin-100-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/fest.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="discussions">
@@ -18,20 +19,22 @@
   <div class="u-r"><a href="contact.html#enquire">csitm@iimb.ac.in</a><a href="assets/docs/TECH-IIMB-2027-Booklet.pdf" download>Event booklet (PDF)</a><a href="https://www.iimb.ac.in/" rel="noopener">iimb.ac.in</a></div></div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="TECH@IIMB 2027 home"><img src="assets/brand/iimb-logo-reversed.png" width="724" height="120" alt="Indian Institute of Management Bangalore"><span class="bar" aria-hidden="true"></span><span class="wordmark">TECH<span class="at">@</span>IIMB<span class="yr">2027</span></span></a>
-  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="discussions.html" aria-current="page">Discussions</a><a href="exhibition.html">Exhibition</a><a href="startup.html">Startup</a><a href="pre-events.html">Pre-events</a><a href="partner.html">Partner with us</a><a class="btn btn-red" href="contact.html">Contact</a></nav>
+  <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="discussions.html" aria-current="page">Discussions</a><a href="exhibition.html">Exhibition</a><a href="startup.html">Startup</a><a href="pre-events.html">Pre-events</a><a href="partner.html">Partner with us</a><a href="contact.html">Contact</a><a class="btn btn-red" href="contact.html#enquire" data-reg data-type="Attending the symposium">Register interest</a></nav>
+  <a class="btn btn-red hdr-cta" href="contact.html#enquire" data-reg data-type="Attending the symposium">Register</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true"><button class="drawer-close" id="drawerClose">Close</button><a href="index.html">Home<span>00</span></a><a href="about.html">About<span>01</span></a><a href="discussions.html" aria-current="page">Discussions<span>02</span></a><a href="exhibition.html">Exhibition<span>03</span></a><a href="startup.html">Startup<span>04</span></a><a href="pre-events.html">Pre-events<span>05</span></a><a href="partner.html">Partner with us<span>06</span></a><a href="contact.html">Contact<span>07</span></a></div>
 <main id="main">
-<section class="phero" aria-labelledby="pageTitle"><div class="hero-img"><img src="assets/photos/library-1600.jpg" alt="The IIM Bangalore library reading hall" style="object-position:center"></div>
+<section class="phero tech" aria-labelledby="pageTitle"><div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div><div class="hx-orb o1"></div><div class="hx-orb o3"></div><canvas class="hx-net"></canvas></div>
   <div class="wrap"><div class="crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Discussions</span></div>
-  <h1 id="pageTitle" class="split-in"><span style="--i:0">Keynotes,&nbsp;</span><span style="--i:1">panels,&nbsp;</span><span style="--i:2">roundtables&nbsp;</span><span style="--i:3">and&nbsp;</span><span style="--i:4">debate.&nbsp;</span></h1><p class="lede rv">Three days of conversation — from emerging technology, to the sectors it will change, to what India should build next.</p></div></section><nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#programme">Programme</a><a href="#formats">Formats</a><a href="#tracks">Technology tracks</a><a href="#sectors">Sectors</a><a href="#speakers">Speakers</a></div></nav>
-<section class="band" id="programme" aria-labelledby="h-prog"><div class="wrap">
-  <div class="head"><div class="rv"><span class="eyebrow">Programme at a glance</span><h2 class="h-l" id="h-prog">Three days. Three questions.</h2></div><p class="lede rv" style="--i:1">Select a day to see its sessions and the experiences running alongside.</p></div>
+  <h1 id="pageTitle" class="split-in"><span style="--i:0">Keynotes,&nbsp;</span><span style="--i:1">panels,&nbsp;</span><span style="--i:2">roundtables&nbsp;</span><span style="--i:3">and&nbsp;</span><span class="hl" style="--i:4">debate.&nbsp;</span></h1><p class="lede rv">Three days of conversation — from emerging technology, to the sectors it will change, to what India should build next. Star the sessions you want to attend to build your own agenda.</p></div></section><nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#programme">Programme</a><a href="#formats">Formats</a><a href="#tracks">Technology tracks</a><a href="#sectors">Sectors</a><a href="#speakers">Speakers</a></div></nav>
+<section class="band agenda" id="programme" aria-labelledby="h-prog"><div class="wrap">
+  <div class="head"><div class="rv"><span class="eyebrow">Agenda</span><h2 class="h-l" id="h-prog">Three days. Three questions.</h2></div><p class="lede rv" style="--i:1">Pick a day, filter by format, and star sessions to build your own agenda. Your stars are saved in this browser.</p></div>
   <div class="daycards" role="tablist" aria-label="Programme days" id="dayTabs"></div>
   <div class="sched">
-    <div class="sched-main rv"><div class="sched-top"><h3 id="dayTitle">Day 1</h3><div class="pills" id="typeFilter" aria-label="Filter sessions by format"></div></div>
-      <div id="sessions" aria-live="polite"></div><p class="sched-note">Session details and timings may be updated as the symposium approaches.</p></div>
+    <div class="sched-main rv"><div class="sched-top"><h3 id="dayTitle">Day 1</h3><div class="chips" id="typeFilter" role="group" aria-label="Filter sessions by format"></div></div>
+      <div class="ag-tl" id="sessions" aria-live="polite"></div>
+      <div class="ag-foot"><span>Session details and timings may be updated as the symposium approaches.</span><a href="assets/docs/TECH-IIMB-2027-Booklet.pdf" download>Programme booklet (PDF)</a></div></div>
     <aside class="sched-side rv" style="--i:1" aria-labelledby="sideT"><h3 class="h-s" id="sideT">Running alongside</h3><p class="muted" style="font-size:.95rem;margin-top:4px">Experiences through the day. Select one for details.</p>
       <div class="bars" id="bars"></div><div class="axis" aria-hidden="true"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div></aside>
   </div>

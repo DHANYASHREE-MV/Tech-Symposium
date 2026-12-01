@@ -85,13 +85,23 @@
   if ($("#dayTabs")) {
     let d = Math.max(0, ["#day-1", "#day-2", "#day-3"].indexOf(location.hash)), type = "All";
     const tb = $("#dayTabs"), toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-    tb.innerHTML = C.days.map((x, i) => `<button class="daycard rv" style="--i:${i}" role="tab" id="dt-${i}" aria-controls="sessions" aria-selected="${i === d}" tabindex="${i === d ? 0 : -1}"><small>${esc(x.label)}</small><b>${esc(x.title)}</b><span>${esc(x.question)}</span></button>`).join("");
+    const MINE = "techiimb.myagenda", STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+    let mine = new Set(store.get(MINE) || []);
+    const sid = (x, s) => `${x.id}|${s.time}|${s.title}`, saveMine = () => { try { localStorage.setItem(MINE, JSON.stringify([...mine])); } catch (e) {} };
+    const minor = (t) => t === "Registration" || t === "Networking";
+    const drawTabs = () => { tb.innerHTML = C.days.map((x, i) => { const n = x.sessions.filter((s) => !minor(s.type)).length, m = x.sessions.filter((s) => mine.has(sid(x, s))).length;
+      return `<button class="daycard${tb.dataset.ready ? "" : " rv"}" style="--i:${i}" role="tab" id="dt-${i}" aria-controls="sessions" aria-selected="${i === d}" tabindex="${i === d ? 0 : -1}"><small>${esc(x.label)}</small><b>${esc(x.title)}</b><span>${esc(x.question)}</span><span class="cnt">${n} sessions${m ? ` · ${m} starred` : ""}</span></button>`; }).join(""); };
+    drawTabs(); tb.dataset.ready = 1;
     const render = () => {
       const x = C.days[d]; setSel($$(".daycard", tb), d);
-      $("#dayTitle").textContent = `${day(d)} — ${x.title}`;
-      const types = ["All", ...new Set(x.sessions.map((s) => s.type))]; if (!types.includes(type)) type = "All";
-      $("#typeFilter").innerHTML = types.map((t) => `<button type="button" class="pill sm" aria-pressed="${t === type}" data-t="${esc(t)}">${t === "All" ? "All" : esc(t)}</button>`).join("");
-      $("#sessions").innerHTML = x.sessions.map((s, k) => `<div class="session swap${type !== "All" && s.type !== type ? " dim" : ""}" style="animation-delay:${k * 40}ms"><time>${esc(s.time)}</time><div><strong>${esc(s.title)}</strong>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}${s.speaker ? `<small>${esc(s.speaker)}</small>` : ""}${s.venue ? `<small>${esc(s.venue)}</small>` : ""}</div><span class="badge${s.type === "Keynote" ? " red" : ""}">${esc(s.type)}</span></div>`).join("");
+      $("#dayTitle").innerHTML = `<span class="mono">${esc(x.label)}</span>${esc(x.title)}`;
+      const types = ["All", ...new Set(x.sessions.filter((s) => !minor(s.type)).map((s) => s.type)), "Mine"]; if (!types.includes(type)) type = "All";
+      const nm = x.sessions.filter((s) => mine.has(sid(x, s))).length;
+      $("#typeFilter").innerHTML = types.map((t) => `<button type="button" class="chip${t === "All" ? " all" : t === "Mine" ? " mine" : ""}" aria-pressed="${t === type}" data-t="${esc(t)}">${t === "Mine" ? `${STAR} My agenda (${nm})` : esc(t)}</button>`).join("");
+      const show = (s) => type === "All" || (type === "Mine" ? mine.has(sid(x, s)) : s.type === type);
+      const list = x.sessions.map((s, k) => { const id = sid(x, s), on = mine.has(id);
+        return `<div class="slot swap${minor(s.type) ? " minor" : ""}${show(s) ? "" : " hide"}" data-type="${esc(s.type)}" style="animation-delay:${k * 35}ms"><time>${esc(s.time)}</time><span class="ag-dot" aria-hidden="true"></span><div class="sc"><div><span class="ty">${esc(s.type)}</span><strong>${esc(s.title)}</strong>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}${s.speaker ? `<small>${esc(s.speaker)}</small>` : ""}${s.venue ? `<small>${esc(s.venue)}</small>` : ""}</div>${minor(s.type) ? "" : `<button type="button" class="star" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? "Remove" : "Add"} ${esc(s.title)} ${on ? "from" : "to"} my agenda">${STAR}</button>`}</div></div>`; }).join("");
+      $("#sessions").innerHTML = x.sessions.some(show) ? list : `<p class="tl-empty"><b>No starred sessions on ${esc(x.label.replace("0", ""))} yet.</b> Select the star on any session to add it to your agenda.</p>`;
       const lo = 540, hi = 1080, b = $("#bars"); b.classList.remove("grown");
       b.innerHTML = x.attractions.map((a, k) => { const l = ((toMin(a.start) - lo) / (hi - lo)) * 100, w = ((toMin(a.end) - toMin(a.start)) / (hi - lo)) * 100;
         const at = a.activity ? `data-act="${esc(a.activity)}"` : a.link ? `data-href="startup.html"` : "";
@@ -100,6 +110,11 @@
     };
     tabs(tb, ".daycard", (i) => { d = i; history.replaceState(null, "", "#day-" + (i + 1)); render(); });
     $("#typeFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { type = b.dataset.t; render(); } });
+    $("#sessions").addEventListener("click", (e) => { const b = e.target.closest(".star"); if (!b) return; const id = b.dataset.id, on = !mine.has(id);
+      on ? mine.add(id) : mine.delete(id); saveMine(); toast(on ? "Added to your agenda" : "Removed from your agenda");
+      const x = C.days[d]; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", b.getAttribute("aria-label").replace(on ? /^Add (.*) to/ : /^Remove (.*) from/, on ? "Remove $1 from" : "Add $1 to"));
+      if (type === "Mine" && !on) render(); else { const nm = x.sessions.filter((s) => mine.has(sid(x, s))).length, mb2 = $(".chip.mine"); if (mb2) mb2.innerHTML = `${STAR} My agenda (${nm})`; }
+      drawTabs(); setSel($$(".daycard", tb), d); });
     $("#bars").addEventListener("click", (e) => { const b = e.target.closest(".bar"); if (!b) return; if (b.dataset.act) location.href = "exhibition.html#activity-" + b.dataset.act; else if (b.dataset.href) location.href = b.dataset.href; });
     addEventListener("hashchange", () => { const i = ["#day-1", "#day-2", "#day-3"].indexOf(location.hash); if (i >= 0) { d = i; render(); $("#programme").scrollIntoView(); } });
     render(); if (location.hash.startsWith("#day-")) setTimeout(() => $("#programme").scrollIntoView(), 50);
@@ -304,9 +319,9 @@
       : cats.map((c, i) => `<div class="spk tba rv" style="--i:${i}"><div class="ph">${SIL}</div><div class="in"><span class="mono">${c}</span><b>To be announced</b><small>June 2027</small></div></div>`).join("");
   }
 
-  /* ---------- home: hero network animation ---------- */
-  const net = $("#hxNet");
-  if (net && net.getContext) {
+  /* ---------- tech hero backgrounds: network animation on every .hx-net canvas ---------- */
+  $$("canvas.hx-net").forEach((net) => {
+    if (!net.getContext) return;
     const ctx = net.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W = 0, H = 0, pts = [], raf = 0, vis = true;
     const size = () => { const r = net.getBoundingClientRect(); W = r.width; H = r.height; net.width = W * dpr; net.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(Math.min(90, (W * H) / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.4 + 0.6, c: Math.random() < 0.18 })); };
@@ -322,7 +337,7 @@
     size(); draw();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { cancelAnimationFrame(raf); size(); draw(); }, 150); });
     if (!reduce && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) draw(); }).observe(net);
-  }
+  });
 
   observeAll();
 })();

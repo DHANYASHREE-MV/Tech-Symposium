@@ -1,0 +1,124 @@
+/* TECH@IIMB 2027 — shared "tech fest" layer. Loaded after site.css on every public page. */
+:root{
+  --cyan:#3EE6FF;--violet:#7C5CFF;--pink:#FF6BD6;--amber:#FFC24B;--green:#3DDC97;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+  --glass:rgba(18,21,27,.62);
+}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ---------- header: Register button (desktop nav + compact button beside Menu) ---------- */
+.hdr-cta{display:none;margin-left:auto;padding:10px 16px;font-size:.95rem}
+@media (max-width:1180px){.hdr-cta{display:inline-flex}.hdr-cta+.menu-btn{margin-left:10px}}
+@media (max-width:600px){
+  .site-header .wrap{gap:10px}
+  .brand{flex:0 1 auto;min-width:0}
+  .brand img{height:auto;max-height:32px;width:100%;max-width:193px}
+  .hdr-cta{padding:9px 14px;font-size:.9rem}
+  .hdr-cta+.menu-btn{margin-left:0;padding:8px 13px}
+}
+
+/* ---------- animated tech background (home hero and tech page heroes) ---------- */
+.hx-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#05060A}
+.hx-grid{position:absolute;inset:-2px;background-image:linear-gradient(rgba(62,230,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(62,230,255,.07) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%)}
+.hx-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.hx-orb.o1{width:44vw;height:44vw;max-width:640px;max-height:640px;right:-8vw;top:-12vw;background:radial-gradient(circle,var(--violet),transparent 65%)}
+.hx-orb.o2{width:34vw;height:34vw;max-width:520px;max-height:520px;right:22vw;bottom:-14vw;background:radial-gradient(circle,var(--cyan),transparent 65%);opacity:.32}
+.hx-orb.o3{width:28vw;height:28vw;max-width:420px;max-height:420px;left:-10vw;top:10%;background:radial-gradient(circle,var(--red),transparent 65%);opacity:.38}
+@media (prefers-reduced-motion:no-preference){
+  .hx-orb.o1{animation:drift 18s ease-in-out infinite alternate}
+  .hx-orb.o2{animation:drift 22s ease-in-out -6s infinite alternate-reverse}
+  .hx-orb.o3{animation:drift 26s ease-in-out -3s infinite alternate}
+  .hx-grid{animation:gridpan 30s linear infinite}
+}
+@keyframes drift{to{transform:translate3d(-6vw,4vw,0) scale(1.12)}}
+@keyframes gridpan{to{background-position:56px 56px,56px 56px}}
+.hx-net{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:600px){.hx-grid{background-size:40px 40px}}
+@media (prefers-reduced-motion:reduce){.hx-orb,.hx-grid{animation:none!important}}
+
+/* page hero with the tech background instead of a photo */
+.phero.tech{min-height:420px}
+.phero.tech::before{background:linear-gradient(0deg,#05060A 0%,rgba(5,6,10,0) 35%)}
+.phero.tech .crumb a,.phero.tech .crumb span{color:var(--ink-2)}
+.phero.tech h1 .hl{background:linear-gradient(90deg,var(--cyan),var(--violet) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- agenda (Discussions) ---------- */
+.agenda .daycards{gap:12px}
+.agenda .daycard{border-radius:14px;padding:18px 20px}
+.agenda .daycard[aria-selected="true"]{background:linear-gradient(160deg,rgba(124,92,255,.22),rgba(62,230,255,.06) 60%),var(--surface);border-color:rgba(62,230,255,.45);box-shadow:0 16px 40px -24px rgba(62,230,255,.7)}
+.agenda .daycard::after{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+.agenda .daycard small{font-family:var(--mono);color:var(--cyan);letter-spacing:.1em}
+.agenda .daycard .cnt{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.agenda .sched-main{border-radius:14px;background:linear-gradient(180deg,#0f121a,#0b0d13)}
+.agenda .sched-side{border-radius:14px}
+.agenda .sched-top{position:sticky;top:76px;z-index:3;background:rgba(13,15,21,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px 14px 0 0}
+.agenda .sched-top h3{display:flex;align-items:baseline;gap:10px}
+.agenda .sched-top h3 .mono{color:var(--ink-3)}
+.agenda .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{--tc:var(--ink-2);display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--ink-2);transition:background-color .2s,border-color .2s,color .2s}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.chip.all::before,.chip.mine::before{display:none}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--tc) 16%,transparent);border-color:color-mix(in srgb,var(--tc) 70%,transparent);color:var(--ink)}
+.chip.all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.mine{--tc:var(--amber)}
+.chip.mine svg{width:13px;height:13px}
+
+.ag-tl{position:relative;padding:10px 22px 6px}
+.ag-tl::before{content:"";position:absolute;left:calc(22px + 118px + 11px);top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,rgba(62,230,255,.4),rgba(124,92,255,.25),rgba(255,107,214,.15))}
+.slot{--tc:var(--ink-3);position:relative;display:grid;grid-template-columns:118px 24px minmax(0,1fr);align-items:start;padding:8px 0;transition:opacity .25s}
+.slot time{font-family:var(--mono);font-size:.82rem;color:var(--ink-2);padding-top:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.slot .ag-dot{justify-self:center;margin-top:20px;width:12px;height:12px;border-radius:50%;background:#0b0d13;border:2px solid var(--tc);box-shadow:0 0 0 4px #0b0d13,0 0 14px color-mix(in srgb,var(--tc) 60%,transparent);position:relative;z-index:1}
+.slot .sc{position:relative;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 9%,transparent),transparent 45%),rgba(255,255,255,.015);transition:border-color .25s,transform .35s var(--ease),background-color .25s}
+.slot .sc:hover{border-color:color-mix(in srgb,var(--tc) 50%,transparent);transform:translateX(3px)}
+.slot .sc>div{min-width:0}
+.slot .ty{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tc)}
+.slot strong{display:block;margin-top:6px;font-size:1.18rem;font-weight:640;font-stretch:84%;line-height:1.18}
+.slot small{display:block;color:var(--ink-2);margin-top:4px;font-size:.95rem}
+.slot.minor .sc{background:transparent;border-style:dashed}
+.slot.minor strong{font-size:1.05rem;color:var(--ink-2)}
+.slot.dim{opacity:.22}
+.slot.hide{display:none}
+.star{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);color:var(--ink-3);transition:color .2s,border-color .2s,background-color .2s,transform .2s}
+.star svg{width:18px;height:18px}
+.star:hover{color:var(--amber);border-color:var(--amber)}
+.star[aria-pressed="true"]{color:#1a1300;background:var(--amber);border-color:var(--amber)}
+.star[aria-pressed="true"] svg{fill:currentColor}
+.star:active{transform:scale(.92)}
+.tl-empty{padding:26px 22px;color:var(--ink-2)}
+.tl-empty b{color:var(--ink)}
+
+.slot[data-type="Keynote"]{--tc:var(--red-text)}
+.slot[data-type="Session"]{--tc:var(--cyan)}
+.slot[data-type="Panel"]{--tc:var(--violet)}
+.slot[data-type="Roundtable"]{--tc:var(--green)}
+.slot[data-type="Workshop"]{--tc:var(--amber)}
+.slot[data-type="Debate"]{--tc:var(--pink)}
+.slot[data-type="Policy"]{--tc:#5B8CFF}
+.slot[data-type="Networking"],.slot[data-type="Registration"]{--tc:#8A93A3}
+.chip[data-t="Keynote"]{--tc:var(--red-text)}
+.chip[data-t="Session"]{--tc:var(--cyan)}
+.chip[data-t="Panel"]{--tc:var(--violet)}
+.chip[data-t="Roundtable"]{--tc:var(--green)}
+.chip[data-t="Workshop"]{--tc:var(--amber)}
+.chip[data-t="Debate"]{--tc:var(--pink)}
+.chip[data-t="Policy"]{--tc:#5B8CFF}
+.chip[data-t="Networking"],.chip[data-t="Registration"]{--tc:#8A93A3}
+
+.agenda .bar .fill{background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.agenda .bar:hover .fill,.agenda .bar:focus-visible .fill{background:linear-gradient(90deg,var(--red-text),var(--pink))}
+.ag-foot{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:.92rem}
+.ag-foot a{color:var(--ink-2)}
+
+@media (max-width:1180px){.agenda .sched-top{top:64px}}
+@media (max-width:600px){
+  .ag-tl{padding:6px 14px 4px}
+  .ag-tl::before{left:calc(14px + 7px)}
+  .slot{grid-template-columns:16px minmax(0,1fr);column-gap:10px}
+  .slot time{grid-column:2;grid-row:1;padding-top:10px}
+  .slot .ag-dot{grid-column:1;grid-row:1/span 2;margin-top:13px;width:10px;height:10px}
+  .slot .sc{grid-column:2;margin-top:6px;padding:12px 12px}
+  .agenda .sched-top{position:static;padding:14px}
+  .ag-foot{padding:12px 14px}
+}

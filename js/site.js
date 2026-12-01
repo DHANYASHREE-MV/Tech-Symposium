@@ -322,6 +322,7 @@
   /* ---------- tech hero backgrounds: network animation on every .hx-net canvas ---------- */
   $$("canvas.hx-net").forEach((net) => {
     if (!net.getContext) return;
+    const cv = (k, d) => getComputedStyle(net).getPropertyValue(k).trim() || d, NL = cv("--net-line", "121,87,87"), ND = cv("--net-dot", "102,67,67"), NH = cv("--net-hot", "59,48,48");
     const ctx = net.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W = 0, H = 0, pts = [], raf = 0, vis = true;
     const size = () => { const r = net.getBoundingClientRect(); W = r.width; H = r.height; net.width = W * dpr; net.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(Math.min(90, (W * H) / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.4 + 0.6, c: Math.random() < 0.18 })); };
@@ -330,8 +331,8 @@
       for (let i = 0; i < pts.length; i++) { const p = pts[i];
         if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
         for (let j = i + 1; j < pts.length; j++) { const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
-          if (d < L) { ctx.strokeStyle = `rgba(62,230,255,${0.16 * (1 - d / L)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
-        ctx.fillStyle = p.c ? "rgba(240,87,76,.9)" : "rgba(180,230,255,.75)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+          if (d < L) { ctx.strokeStyle = `rgba(${NL},${0.22 * (1 - d / L)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
+        ctx.fillStyle = p.c ? `rgba(${NH},.85)` : `rgba(${ND},.55)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
       if (!reduce && vis) raf = requestAnimationFrame(draw);
     };
     size(); draw();

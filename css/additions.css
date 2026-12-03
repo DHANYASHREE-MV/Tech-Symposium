@@ -1,0 +1,8 @@
+/* Small utilities used by js/main.js that the compiled template CSS does not include. */
+.border-l-2{border-left-style:solid;border-left-width:2px}
+.font-normal{font-weight:400}
+.inline-block{display:inline-block}
+.mr-4{margin-right:1rem}
+.pl-3{padding-left:.75rem}
+/* hidden top bar and mobile menu must stay hidden */
+.topbar[hidden],#mobile-menu[hidden]{display:none!important}
